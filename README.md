@@ -155,7 +155,8 @@ Open to contributions. The most useful things right now:
   a sane way around that, say so.
 
 The outbound command set — LED colour, vibration motor, position reset — is documented in
-`_refs/protocol.md`. The vibration motor is decoded but not yet wired to anything.
+`_refs/protocol.md`. The LED command is confirmed working on hardware; the vibration motor is
+decoded but has never been sent.
 
 Issues and PRs welcome. There is no CI yet; run `uv run pytest` before you send one.
 

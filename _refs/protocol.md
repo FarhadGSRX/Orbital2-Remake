@@ -93,8 +93,15 @@ driven at input rates will starve the input. This project caps LED updates at 20
 **`M`**'s payload is an ASCII *digit*, not a number: `0x30 + level`, where the vendor's four
 sensitivity settings map to levels `0, 4, 7, 9`. It is gated on the standard model.
 
-*Unverified on hardware.* These bytes are read correctly out of the vendor app, but no `T`, `M`
-or `R` has yet been sent to a real device from this project — only `O`, which works.
+**`T` verified on hardware** 2026-08-30: red, green, blue, a dimmed blue and a 20 Hz fade were
+all sent to a standard-model unit and the ring followed every one, including going dark on
+`0,0,0`. The device sends nothing back to acknowledge an LED write.
+
+`M` and `R` are still unverified — decoded correctly from the vendor app, never sent.
+
+One incidental finding from that run: the `OK;` handshake reply arrived split across two reads
+(`O`, then `K;`). Anything talking to this device needs to reassemble frames rather than assume
+one read is one message.
 
 ## Payloads
 
