@@ -1,0 +1,27 @@
+# Line endings — pinned because this repo lives inside a vault that file-syncs
+# across Windows and macOS. Without these pins, a Windows CRLF copy can land on
+# the Mac and break shell-script shebangs (#!/usr/bin/env bash\r → "bad
+# interpreter"). Targeted strategy: existing files are not renormalized; only
+# future checkouts/commits get pinned. `text=auto` is intentionally NOT set.
+
+# Cross-platform code/text → LF always
+*.sh    text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.js    text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+
+# Windows-only scripts → CRLF always
+*.bat   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary — never normalize
+*.png   binary
+*.ico   binary
+*.jpg   binary
+*.jpeg  binary
