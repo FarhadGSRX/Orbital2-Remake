@@ -9,7 +9,7 @@ mouse are both Win32 through `ctypes`. Keep it that way unless there is a real r
 
 ## Where to find things
 
-→ **`_devnotes/Index.md`** is the map. If this file doesn't answer your question, check there.
+→ **`docs/Index.md`** is the map. If this file doesn't answer your question, check there.
 
 → **`_refs/protocol.md`** is the device protocol. Read it before touching `protocol.py`.
 
@@ -33,23 +33,10 @@ mouse are both Win32 through `ctypes`. Keep it that way unless there is a real r
   `tests/test_orbital.py` keeps three no-op calls through `SendInput` for exactly this reason —
   don't mock them away.
 
-## Worktree Rules
+## Repo layout for agents
 
-When dispatching agents to git worktrees (via `using-git-worktrees`, `dispatching-parallel-agents`, `subagent-driven-development`, or `Agent` with `isolation: "worktree"`):
-
-1. **Worktree agents must NOT edit shared project files.** These files are owned by the main orchestrator session:
-- `CLAUDE.md`
-- `_devnotes/` (except `_devnotes/_pending/`)
-- `_refs/`
-- `.claude/skills/`
-- `memory/`
-
-2. **If a worktree agent has observations for shared files**, write them to `_devnotes/_pending/{branch-name}.md`. The main session reconciles after merge.
-
-3. **Include this instruction in every worktree agent prompt:**
-> Do not edit CLAUDE.md, _devnotes/ (except _pending/), .claude/skills/, or memory/.
-> If you have proposed changes for these files, write/append them to `_devnotes/_pending/{branch-name}.md`.
-
-4. **Worktree detection:** `test -f .git` returns true in worktrees.
-
-5. **Only the main session runs metadata skills** (wrap-up-session, end-of-day-review, revise-claude-md) — never from within a worktree.
+- `docs/` — the reasoning: architecture, runtime walkthrough, decisions, roadmap. Read
+  `docs/Index.md` first.
+- `_refs/protocol.md` — the device protocol. **Read it before touching `protocol.py`.**
+- Private working notes (history, next steps) are deliberately *not* in this repo; they live in
+  the maintainer's vault. Nothing in `docs/` depends on them.

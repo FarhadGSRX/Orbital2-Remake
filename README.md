@@ -167,7 +167,7 @@ Issues and PRs welcome. There is no CI yet; run `uv run pytest` before you send 
 - `orbital2/protocol.py` — framing and message decoding. Pure, dependency-free, testable.
 - `orbital2/engine.py` — tilt → cursor velocity, dial → wheel, switches → buttons.
 - `orbital2/__main__.py` — CLI.
-- `_devnotes/` — architecture, runtime walkthrough, and the reasoning behind the design choices.
+- `docs/` — architecture, runtime walkthrough, and the reasoning behind the design choices.
 - `tests/` — `uv run pytest`. No device needed.
 
 ## License

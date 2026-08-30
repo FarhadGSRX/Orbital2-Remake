@@ -8,4 +8,4 @@ Everything from **outside this codebase** that the project draws on. Two kinds, 
   while building.
 
 This is the *input* side — where the thinking and the technical facts come from. (Authored knowledge about
-*this* code lives in `_devnotes/`.)
+*this* code lives in `docs/`.)
