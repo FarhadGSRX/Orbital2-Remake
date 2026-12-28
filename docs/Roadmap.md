@@ -1,6 +1,6 @@
 # Roadmap
 
-Release arc — what ships in which version. (Immediate dev queue → `Next-Steps.md`.)
+Release arc — what ships in which version. (Immediate dev queue → `_ws/worklist/tasks.md`.)
 
 ## v0.1 — current
 

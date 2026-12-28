@@ -38,5 +38,10 @@ mouse are both Win32 through `ctypes`. Keep it that way unless there is a real r
 - `docs/` — the reasoning: architecture, runtime walkthrough, decisions, roadmap. Read
   `docs/Index.md` first.
 - `_refs/protocol.md` — the device protocol. **Read it before touching `protocol.py`.**
-- Private working notes (history, next steps) are deliberately *not* in this repo; they live in
-  the maintainer's vault. Nothing in `docs/` depends on them.
+- `_ws/` — the maintainer's working notes: the task list (`_ws/worklist/tasks.md`) and the history
+  (`_ws/handoff/History.md`). Nothing in `docs/` depends on them.
+
+## Local Amendments
+
+- `_refs/` stays at the repo root, not under `_ws/`: it documents the device for anyone who clones
+  this, and `README.md` and `docs/` link to it (`docs/File-System.md`).
